@@ -1,8 +1,10 @@
-# 林知远 · AI 产品经理作品集
+# 王月 · AI 产品经理作品集
 
 一个用于面试展示的个人网站：单文件、零依赖、打开即用。目标是让面试官在 **3 分钟内**判断出「这个 AI PM 做过什么、做成到什么程度、怎么思考问题」。
 
-🔗 **在线访问：[https://tkback.github.io/ai-pm-portfolio/](https://tkback.github.io/ai-pm-portfolio/)**
+🔗 **在线访问：[https://tkback.github.io/](https://tkback.github.io/)**
+
+📧 联系：[251392109@qq.com](mailto:251392109@qq.com)
 
 ---
 
@@ -49,7 +51,7 @@ python3 -m http.server 8000
 
 所有内容都在 `index.html` 中，按以下顺序替换即可：
 
-1. **个人信息**：搜索 `林知远`，替换姓名、姓氏首字母头像、邮箱 `hello@example.com`、微信 `your_wechat`。
+1. **个人信息**：搜索 `王月`，替换姓名、姓氏首字母头像、邮箱 `251392109@qq.com`、微信 `251392109`。
 2. **作品**：搜索 `class="work reveal"`，共 4 个卡片，替换标题、角色、描述、`.results` 中的 3 个指标、`.tags` 中的技术标签。
 3. **文章**：搜索 `class="article"`，共 5 条，替换标题、摘要、阅读时长，并把 `href="#"` 改为真实文章链接。
 4. **经历**：搜索 `class="tl-item"`，替换时间、公司、职责描述。
