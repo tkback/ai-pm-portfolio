@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>林知远 · AI 产品经理</title>
+<meta name="description" content="AI 产品经理个人作品集：智能助手、Agent 工作流、模型评测体系与 AI 写作工具。">
+<style>
+  :root{
+    --bg:#0b0d10;
+    --bg-soft:#12151a;
+    --card:#161a21;
+    --border:#242a34;
+    --text:#e8ebf0;
+    --muted:#9aa4b2;
+    --accent:#7c9cff;
+    --accent-2:#4ade80;
+    --radius:16px;
+    --max:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+  /* ---------- Nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,13,16,.82);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:700;letter-spacing:.3px}
+  .logo span{color:var(--accent)}
+  .nav-links{display:flex;gap:28px;font-size:14px;color:var(--muted)}
+  .nav-links a:hover{color:var(--text)}
+  .nav-cta{
+    font-size:13px;padding:8px 16px;border:1px solid var(--border);
+    border-radius:999px;color:var(--text);transition:.2s;
+  }
+  .nav-cta:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* ---------- Hero ---------- */
+  header.hero{
+    padding:88px 0 72px;
+    background:
+      radial-gradient(700px 380px at 15% 0%,rgba(124,156,255,.16),transparent 70%),
+      radial-gradient(600px 320px at 85% 20%,rgba(74,222,128,.10),transparent 70%);
+    border-bottom:1px solid var(--border);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.6fr .9fr;gap:48px;align-items:center}
+  .tag{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12px;color:var(--accent-2);
+    border:1px solid rgba(74,222,128,.3);
+    background:rgba(74,222,128,.08);
+    padding:5px 12px;border-radius:999px;margin-bottom:22px;
+  }
+  .tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent-2)}
+  h1{font-size:44px;line-height:1.22;letter-spacing:-.5px;margin-bottom:20px}
+  h1 em{font-style:normal;color:var(--accent)}
+  .lead{color:var(--muted);font-size:16px;max-width:560px;margin-bottom:32px}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:12px 22px;border-radius:10px;font-size:14px;font-weight:600;
+    transition:.2s;
+  }
+  .btn-primary{background:var(--accent);color:#0b0d10}
+  .btn-primary:hover{background:#97b0ff;transform:translateY(-1px)}
+  .btn-ghost{border:1px solid var(--border);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--muted);background:var(--bg-soft)}
+
+  .avatar-card{
+    background:var(--card);border:1px solid var(--border);border-radius:20px;
+    padding:26px;text-align:center;
+  }
+  .avatar{
+    width:104px;height:104px;border-radius:50%;margin:0 auto 16px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    display:flex;align-items:center;justify-content:center;
+    font-size:36px;font-weight:700;color:#0b0d10;
+  }
+  .avatar-card h3{font-size:17px;margin-bottom:2px}
+  .avatar-card p{font-size:13px;color:var(--muted);margin-bottom:16px}
+  .meta-list{display:flex;flex-direction:column;gap:9px;text-align:left;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:16px}
+  .meta-list div{display:flex;justify-content:space-between;gap:12px}
+  .meta-list b{color:var(--text);font-weight:600}
+
+  /* ---------- Stats ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border-radius:var(--radius);overflow:hidden;margin:56px 0}
+  .stat{background:var(--bg-soft);padding:24px}
+  .stat strong{display:block;font-size:26px;color:var(--accent);letter-spacing:-.5px}
+  .stat span{font-size:13px;color:var(--muted)}
+
+  /* ---------- Sections ---------- */
+  section{padding:72px 0}
+  .sec-head{margin-bottom:40px}
+  .sec-kicker{font-size:12px;letter-spacing:2px;color:var(--accent);text-transform:uppercase;margin-bottom:10px}
+  .sec-head h2{font-size:30px;letter-spacing:-.4px;margin-bottom:12px}
+  .sec-head p{color:var(--muted);font-size:15px;max-width:620px}
+
+  /* ---------- Works ---------- */
+  .works{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .work{
+    background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+    padding:26px;transition:.25s;display:flex;flex-direction:column;
+  }
+  .work:hover{transform:translateY(-4px);border-color:rgba(124,156,255,.45);box-shadow:0 16px 40px -20px rgba(124,156,255,.5)}
+  .work-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+  .work-num{font-size:12px;color:var(--muted);font-family:ui-monospace,monospace}
+  .chip{font-size:11px;padding:4px 10px;border-radius:999px;background:rgba(124,156,255,.12);color:var(--accent);border:1px solid rgba(124,156,255,.25)}
+  .work h3{font-size:19px;margin-bottom:8px}
+  .work .role{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+  .work p{font-size:14px;color:var(--muted);margin-bottom:18px;flex:1}
+  .results{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;border-top:1px solid var(--border);padding-top:16px;margin-bottom:18px}
+  .results div{font-size:12px;color:var(--muted)}
+  .results b{display:block;color:var(--text);font-size:16px;margin-bottom:2px}
+  .tags{display:flex;flex-wrap:wrap;gap:7px}
+  .tags span{font-size:11.5px;color:var(--muted);border:1px solid var(--border);padding:3px 9px;border-radius:6px}
+
+  /* ---------- Articles ---------- */
+  .articles{display:flex;flex-direction:column;gap:1px;background:var(--border);border-radius:var(--radius);overflow:hidden}
+  .article{
+    background:var(--bg-soft);padding:22px 26px;display:flex;justify-content:space-between;
+    gap:24px;align-items:center;transition:.2s;
+  }
+  .article:hover{background:#181d25}
+  .article .t{font-size:16px;font-weight:600;margin-bottom:6px}
+  .article .d{font-size:13px;color:var(--muted)}
+  .article .r{text-align:right;font-size:12px;color:var(--muted);white-space:nowrap}
+  .article .r em{font-style:normal;color:var(--accent);display:block;margin-bottom:4px}
+
+  /* ---------- Skills ---------- */
+  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .skill{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px}
+  .skill .icon{font-size:22px;margin-bottom:12px}
+  .skill h4{font-size:15px;margin-bottom:10px}
+  .skill ul{list-style:none;font-size:13.5px;color:var(--muted)}
+  .skill li{padding-left:14px;position:relative;margin-bottom:7px}
+  .skill li::before{content:"";position:absolute;left:0;top:10px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+
+  /* ---------- Timeline ---------- */
+  .timeline{border-left:1px solid var(--border);padding-left:26px;display:flex;flex-direction:column;gap:28px}
+  .tl-item{position:relative}
+  .tl-item::before{content:"";position:absolute;left:-32px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+  .tl-item .when{font-size:12px;color:var(--accent);margin-bottom:4px;font-family:ui-monospace,monospace}
+  .tl-item h4{font-size:15.5px;margin-bottom:4px}
+  .tl-item p{font-size:13.5px;color:var(--muted)}
+
+  /* ---------- Contact ---------- */
+  .contact{
+    background:linear-gradient(160deg,rgba(124,156,255,.12),rgba(74,222,128,.06));
+    border:1px solid var(--border);border-radius:20px;padding:52px;text-align:center;
+  }
+  .contact h2{font-size:28px;margin-bottom:12px;letter-spacing:-.4px}
+  .contact p{color:var(--muted);margin-bottom:28px;font-size:15px}
+  .contact-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+  footer{border-top:1px solid var(--border);padding:28px 0;text-align:center;font-size:13px;color:var(--muted);margin-top:56px}
+
+  @media(max-width:860px){
+    .hero-grid{grid-template-columns:1fr}
+    h1{font-size:34px}
+    .works,.skills{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .nav-links{display:none}
+    .article{flex-direction:column;align-items:flex-start;gap:10px}
+    .article .r{text-align:left}
+    .contact{padding:36px 22px}
+  }
+
+  /* reveal animation */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.on{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">林知远<span>.</span></div>
+    <div class="nav-links">
+      <a href="#works">作品</a>
+      <a href="#articles">文章</a>
+      <a href="#skills">能力</a>
+      <a href="#experience">经历</a>
+    </div>
+    <a href="#contact" class="nav-cta">联系我</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="tag">正在寻找 AI 产品经理机会</div>
+      <h1>用产品思维，把<em>大模型</em><br>变成真正被用起来的工具</h1>
+      <p class="lead">
+        4 年 B 端 + C 端产品经验，近 2 年专注 AI 应用落地。做过智能助手、Agent 工作流、模型评测体系与内容生成工具，
+        擅长在「模型能力边界」与「真实用户场景」之间找到可交付的最优解。
+      </p>
+      <div class="hero-actions">
+        <a href="#works" class="btn btn-primary">查看作品 →</a>
+        <a href="#articles" class="btn btn-ghost">阅读方法论</a>
+      </div>
+    </div>
+
+    <aside class="avatar-card">
+      <div class="avatar">林</div>
+      <h3>林知远</h3>
+      <p>AI 产品经理 · 北京 / 可远程</p>
+      <div class="meta-list">
+        <div><span>经验</span><b>4 年</b></div>
+        <div><span>方向</span><b>LLM 应用 / Agent</b></div>
+        <div><span>擅长</span><b>0→1 与冷启动</b></div>
+        <div><span>状态</span><b>随时到岗</b></div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="stats reveal">
+      <div class="stat"><strong>3</strong><span>个 AI 产品 0→1 落地</span></div>
+      <div class="stat"><strong>12w+</strong><span>累计服务用户</span></div>
+      <div class="stat"><strong>41%</strong><span>AI 功能次日留存提升</span></div>
+      <div class="stat"><strong>28%</strong><span>人工客服工单下降</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="works">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-kicker">Selected Works</div>
+      <h2>代表作品</h2>
+      <p>每个项目都标注了我在其中承担的角色、解决的核心问题与可量化的结果。点击可展开细节（示例链接请替换为你的真实文档或演示）。</p>
+    </div>
+
+    <div class="works">
+
+      <article class="work reveal">
+        <div class="work-top">
+          <span class="work-num">01</span>
+          <span class="chip">LLM 应用</span>
+        </div>
+        <h3>企业知识库智能助手</h3>
+        <div class="role">负责人 · 从 0 到 1 · 8 人跨职能团队</div>
+        <p>
+          面向公司内部 2000+ 员工的知识检索助手。重新设计了「检索—引用—追问」链路，
+          引入分层切片与多路召回，并设计了答案溯源与置信度提示，把 RAG 的幻觉率从 23% 降到 6%。
+        </p>
+        <div class="results">
+          <div><b>-71%</b>幻觉率下降</div>
+          <div><b>+41%</b>次日留存</div>
+          <div><b>1.2k</b>日活提问</div>
+        </div>
+        <div class="tags">
+          <span>RAG</span><span>用户访谈</span><span>评测集设计</span><span>Prompt 工程</span>
+        </div>
+      </article>
+
+      <article class="work reveal">
+        <div class="work-top">
+          <span class="work-num">02</span>
+          <span class="chip">Agent 工作流</span>
+        </div>
+        <h3>电商运营 Agent 工作台</h3>
+        <div class="role">主产品经理 · 需求定义与链路设计</div>
+        <p>
+          把运营每天重复的「选品—写文案—生成素材—上架」拆成可编排的 Agent 节点，
+          设计了人机协作的确认点与失败回滚机制，让单次活动准备时间从 3 小时压缩到 25 分钟。
+        </p>
+        <div class="results">
+          <div><b>-86%</b>准备耗时</div>
+          <div><b>3.4x</b>人效提升</div>
+          <div><b>92%</b>任务成功率</div>
+        </div>
+        <div class="tags">
+          <span>Agent 编排</span><span>Tool Use</span><span>流程抽象</span><span>HITL 设计</span>
+        </div>
+      </article>
+
+      <article class="work reveal">
+        <div class="work-top">
+          <span class="work-num">03</span>
+          <span class="chip">评测体系</span>
+        </div>
+        <h3>大模型效果评测与迭代体系</h3>
+        <div class="role">评审主导 · 与算法、数据团队共建</div>
+        <p>
+          搭建了覆盖「准确性 / 有用性 / 安全性 / 风格一致性」的四维人工+自动混合评测集，
+          共 1200 条黄金样本，支撑模型换代的灰度决策，把上线前的决策周期从 3 周缩短到 5 天。
+        </p>
+        <div class="results">
+          <div><b>1200</b>条黄金样本</div>
+          <div><b>-79%</b>决策周期</div>
+          <div><b>4 维</b>评估框架</div>
+        </div>
+        <div class="tags">
+          <span>评测集</span><span>LLM-as-Judge</span><span>数据分析</span><span>灰度策略</span>
+        </div>
+      </article>
+
+      <article class="work reveal">
+        <div class="work-top">
+          <span class="work-num">04</span>
+          <span class="chip">C 端增长</span>
+        </div>
+        <h3>AI 写作助手 · 从上线到冷启动</h3>
+        <div class="role">独立产品经理 · 全流程负责</div>
+        <p>
+          面向内容创作者的写作提效工具。通过 300+ 份用户访谈定位「卡在开头」的核心痛点，
+          设计续写、改写与风格迁移三条主路径，冷启动 3 个月获取 12 万注册用户。
+        </p>
+        <div class="results">
+          <div><b>12w+</b>注册用户</div>
+          <div><b>31%</b>周留存</div>
+          <div><b>4.7</b>应用商店评分</div>
+        </div>
+        <div class="tags">
+          <span>用户研究</span><span>增长策略</span><span>A/B 实验</span><span>数据埋点</span>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="articles" style="background:var(--bg-soft);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-kicker">Writing</div>
+      <h2>文章与方法论</h2>
+      <p>这些是我在项目里踩过的坑与总结的框架，能体现我思考问题的方式，而不仅是执行能力。</p>
+    </div>
+
+    <div class="articles reveal">
+      <a class="article" href="#">
+        <div>
+          <div class="t">RAG 产品的幻觉治理：从 Prompt 修补到产品机制设计</div>
+          <div class="d">为什么单靠调 Prompt 治不好幻觉，以及我如何用「引用可见 + 置信度分级 + 兜底话术」三板斧把幻觉率压到 6%。</div>
+        </div>
+        <div class="r"><em>方法论</em>8 分钟阅读</div>
+      </a>
+
+      <a class="article" href="#">
+        <div>
+          <div class="t">给 Agent 设计「暂停键」：人机协作的四个决策点</div>
+          <div class="d">全自动 Agent 在真实业务里往往不可用。分享我在电商 Agent 中设计的四类确认点与失败回滚逻辑。</div>
+        </div>
+        <div class="r"><em>产品设计</em>6 分钟阅读</div>
+      </a>
+
+      <a class="article" href="#">
+        <div>
+          <div class="t">AI 产品的评测怎么做才不流于形式</div>
+          <div class="d">从黄金样本集构建、标注一致性校验到 LLM-as-Judge 的可靠性校准，一套可落地的小团队评测流程。</div>
+        </div>
+        <div class="r"><em>评测</em>10 分钟阅读</div>
+      </a>
+
+      <a class="article" href="#">
+        <div>
+          <div class="t">模型换代时，产品经理该看哪些指标</div>
+          <div class="d">能力更强不等于体验更好。讲清楚为什么换模型是一次产品风险决策，以及我的灰度决策清单。</div>
+        </div>
+        <div class="r"><em>决策</em>7 分钟阅读</div>
+      </a>
+
+      <a class="article" href="#">
+        <div>
+          <div class="t">从需求到 Prompt：AI PM 的工作流应该长什么样</div>
+          <div class="d">把 PRD 拆成「场景—输入—约束—验收」四段，让 Prompt 变成可评审、可回归的交付物。</div>
+        </div>
+        <div class="r"><em>工作流</em>9 分钟阅读</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-kicker">Capabilities</div>
+      <h2>能力模型</h2>
+      <p>我把自己定义为「懂模型边界、能定义场景、会衡量效果」的产品经理。</p>
+    </div>
+
+    <div class="skills">
+      <div class="skill reveal">
+        <div class="icon">🎯</div>
+        <h4>场景定义与需求拆解</h4>
+        <ul>
+          <li>用户访谈与 JTBD 分析</li>
+          <li>AI 场景可行性判断（能做 / 做不好 / 不该做）</li>
+          <li>从模糊需求到可验收指标</li>
+        </ul>
+      </div>
+
+      <div class="skill reveal">
+        <div class="icon">⚙️</div>
+        <h4>AI 应用产品设计</h4>
+        <ul>
+          <li>RAG / Agent / 多轮对话链路设计</li>
+          <li>人机协作与兜底机制</li>
+          <li>Prompt 设计与版本管理</li>
+        </ul>
+      </div>
+
+      <div class="skill reveal">
+        <div class="icon">📊</div>
+        <h4>数据与效果衡量</h4>
+        <ul>
+          <li>评测集构建与标注规范</li>
+          <li>指标体系建设（含离线+在线）</li>
+          <li>A/B 实验与灰度决策</li>
+        </ul>
+      </div>
+
+      <div class="skill reveal">
+        <div class="icon">🤝</div>
+        <h4>跨团队协作</h4>
+        <ul>
+          <li>与算法团队对齐技术边界</li>
+          <li>与工程团队拆解交付节奏</li>
+          <li>向管理层做价值论证与汇报</li>
+        </ul>
+      </div>
+
+      <div class="skill reveal">
+        <div class="icon">🧠</div>
+        <h4>技术理解</h4>
+        <ul>
+          <li>理解 Transformer / RAG / Function Calling 原理</li>
+          <li>能读论文与开源实现</li>
+          <li>会用 SQL / Python 做基础数据分析</li>
+        </ul>
+      </div>
+
+      <div class="skill reveal">
+        <div class="icon">✍️</div>
+        <h4>表达与沉淀</h4>
+        <ul>
+          <li>PRD / 原型 / 演示脚本</li>
+          <li>团队内部方法论沉淀</li>
+          <li>对外写作与分享</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" style="background:var(--bg-soft);border-top:1px solid var(--border)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-kicker">Experience</div>
+      <h2>工作经历</h2>
+    </div>
+
+    <div class="timeline reveal">
+      <div class="tl-item">
+        <div class="when">2023.06 — 至今</div>
+        <h4>某科技公司 · AI 产品经理</h4>
+        <p>负责企业级 AI 应用产品线，主导知识库助手与 Agent 工作台两条产品线，覆盖 2000+ 内部用户与 300+ 外部客户。</p>
+      </div>
+      <div class="tl-item">
+        <div class="when">2021.07 — 2023.05</div>
+        <h4>某互联网公司 · 产品经理</h4>
+        <p>负责 C 端内容工具从 0 到 1，完成冷启动与增长迭代，累计服务 12 万用户，主导 20+ 次 A/B 实验。</p>
+      </div>
+      <div class="tl-item">
+        <div class="when">2020.09 — 2021.06</div>
+        <h4>某创业公司 · 产品实习生 → 助理产品经理</h4>
+        <p>参与 B 端 SaaS 后台搭建，负责数据看板与权限模块，熟悉从需求收集到上线的完整流程。</p>
+      </div>
+      <div class="tl-item">
+        <div class="when">教育背景</div>
+        <h4>某某大学 · 硕士 / 计算机相关专业</h4>
+        <p>研究方向涉及自然语言处理，具备与算法团队同频沟通的技术基础。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact reveal">
+      <h2>想聊聊 AI 产品，或者一个岗位机会？</h2>
+      <p>我很乐意用 30 分钟讲清楚上面任何一个项目背后的取舍。</p>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="mailto:hello@example.com">✉️ hello@example.com</a>
+        <a class="btn btn-ghost" href="#">微信：your_wechat</a>
+        <a class="btn btn-ghost" href="#">下载简历 PDF</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2025 林知远 · 用心做的 AI 产品经理</div>
+</footer>
+
+<script>
+  // 滚动渐入
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('on');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = (i % 4) * 60 + 'ms';
+    io.observe(el);
+  });
+</script>
+</body>
+</html>
